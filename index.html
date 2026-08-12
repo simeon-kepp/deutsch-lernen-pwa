@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deutsch Lernen — B2 Wörterbuch</title>
+<meta name="description" content="Offline, werbefreies Deutsch-Wörterbuch mit persischer Übersetzung.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a237e">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="app-header no-print">
+  <h1>Deutsch Lernen</h1>
+  <nav class="tabs">
+    <button class="tab-btn active" data-view="dictionary">Wörterbuch</button>
+    <button class="tab-btn" data-view="lessons">Lektionen</button>
+    <button class="tab-btn" data-view="favorites">Favoriten</button>
+  </nav>
+</header>
+
+<main id="app">
+
+  <section id="view-dictionary" class="view active">
+    <input id="search" type="search" placeholder="Wort suchen (Deutsch oder Farsi) …" autocomplete="off">
+    <div id="dictionary-list" class="entry-list"></div>
+  </section>
+
+  <section id="view-lessons" class="view">
+    <div id="lessons-overview"></div>
+  </section>
+
+  <section id="view-favorites" class="view">
+    <div id="favorites-list" class="entry-list"></div>
+    <p id="favorites-empty" class="hint" hidden>Noch keine Favoriten — auf das Herz-Symbol bei einem Wort tippen.</p>
+  </section>
+
+  <section id="view-detail" class="view">
+    <button id="back-btn" class="no-print">← Zurück</button>
+    <div id="detail-content"></div>
+  </section>
+
+  <section id="view-quiz" class="view">
+    <div id="quiz-content"></div>
+  </section>
+
+</main>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

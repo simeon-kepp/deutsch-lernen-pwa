@@ -1,0 +1,157 @@
+:root {
+  --primary: #1a237e;
+  --primary-light: #3949ab;
+  --bg: #ffffff;
+  --bg-soft: #f5f5f5;
+  --border: #e0e0e0;
+  --text: #212121;
+  --text-muted: #616161;
+  --accent: #2e7d32;
+  --danger: #c62828;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "DejaVu Sans", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+}
+
+.app-header {
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.app-header h1 { margin: 0 0 8px; font-size: 20px; }
+
+.tabs { display: flex; gap: 8px; }
+.tab-btn {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.tab-btn.active { background: #fff; color: var(--primary); font-weight: bold; }
+
+#app { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.view { display: none; }
+.view.active { display: block; }
+
+#search {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.letter-header {
+  background: var(--primary);
+  color: #fff;
+  padding: 6px 12px;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.entry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.entry-row:hover { background: var(--bg-soft); }
+.entry-row .word { font-weight: bold; }
+.entry-row .persian { direction: rtl; color: var(--text-muted); font-family: "Noto Sans Arabic", "DejaVu Sans", sans-serif; }
+.fav-toggle { background: none; border: none; font-size: 18px; cursor: pointer; }
+
+.detail-card {
+  background: var(--bg-soft);
+  border-left: 3px solid var(--primary-light);
+  border-radius: 4px;
+  padding: 16px;
+  margin-top: 12px;
+}
+.detail-word { font-size: 22px; font-weight: bold; }
+.detail-persian { direction: rtl; font-family: "Noto Sans Arabic", "DejaVu Sans", sans-serif; font-size: 16px; color: var(--text-muted); margin: 6px 0; }
+.detail-forms div { margin: 4px 0; }
+.detail-forms .label { color: var(--text-muted); }
+.detail-example { font-style: italic; margin-top: 10px; }
+.detail-actions { display: flex; gap: 10px; margin-top: 14px; }
+
+button.listen-btn, button.print-btn, button.fav-toggle-detail {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+button.listen-btn:hover, button.print-btn:hover { background: var(--bg-soft); }
+
+.hint { color: var(--text-muted); text-align: center; margin-top: 40px; }
+
+#back-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 15px;
+  cursor: pointer;
+  padding: 8px 0;
+  margin-bottom: 8px;
+}
+
+.lesson-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.lesson-card button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.quiz-question { font-size: 18px; margin-bottom: 16px; }
+.quiz-options { display: grid; gap: 10px; }
+.quiz-options button {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  direction: rtl;
+  font-family: "Noto Sans Arabic", "DejaVu Sans", sans-serif;
+}
+.quiz-options button.correct { background: #c8e6c9; border-color: var(--accent); }
+.quiz-options button.wrong { background: #ffcdd2; border-color: var(--danger); }
+.quiz-progress { color: var(--text-muted); margin-bottom: 10px; }
+.quiz-result { text-align: center; padding: 30px 10px; }
+.quiz-result .score { font-size: 40px; font-weight: bold; color: var(--primary); }
+
+@media print {
+  .no-print, .app-header, #back-btn, .fav-toggle, .listen-btn, .print-btn { display: none !important; }
+  .view { display: block !important; }
+  body { color: #000; }
+}
